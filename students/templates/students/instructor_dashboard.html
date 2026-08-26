@@ -1,0 +1,1098 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Instructor Analytics Dashboard</title>
+
+<!-- Chart JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Manrope',sans-serif;
+    background:linear-gradient(to bottom,#f8fafc,#eef2ff);
+    color:#1e293b;
+    min-height:100vh;
+}
+
+/* HEADER */
+
+.header{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+    padding:24px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    color:white;
+    box-shadow:0 6px 20px rgba(37,99,235,0.2);
+}
+
+.header-left h1{
+    font-size:38px;
+    font-weight:800;
+}
+
+.header-left p{
+    margin-top:6px;
+    font-size:15px;
+    opacity:0.9;
+}
+
+/* LOGOUT FORM */
+
+.logout-form{
+    margin:0;
+}
+
+/* PREMIUM LOGOUT BUTTON */
+
+.logout-btn{
+
+    background:rgba(255,255,255,0.16);
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,0.22);
+
+    padding:14px 22px;
+
+    border-radius:16px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    backdrop-filter:blur(10px);
+
+}
+
+.logout-btn:hover{
+
+    background:white;
+
+    color:#2563eb;
+
+    transform:translateY(-2px);
+
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    padding:25px 40px 40px;
+}
+
+/* KPI CARDS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    border-radius:24px;
+    padding:26px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.06);
+    border:1px solid #e2e8f0;
+    transition:all 0.3s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 35px rgba(0,0,0,0.08);
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:5px;
+    background:#2563eb;
+}
+
+.card-warning::before{
+    background:#f59e0b;
+}
+
+.card-success::before{
+    background:#10b981;
+}
+
+.card-danger::before{
+    background:#ef4444;
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.card-title{
+    color:#64748b;
+    font-size:15px;
+    margin-bottom:16px;
+    font-weight:600;
+}
+
+.card-icon{
+    font-size:30px;
+}
+
+.card-value{
+    font-size:42px;
+    font-weight:800;
+}
+
+.warning{
+    color:#f59e0b;
+}
+
+.success{
+    color:#10b981;
+}
+
+.danger{
+    color:#ef4444;
+}
+
+.card-sub{
+    margin-top:10px;
+    color:#94a3b8;
+    font-size:14px;
+}
+
+/* MAIN GRID */
+
+.main-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:24px;
+}
+
+/* PANELS */
+
+.panel{
+    background:white;
+    border-radius:28px;
+    padding:28px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.06);
+    border:1px solid #e2e8f0;
+}
+
+.panel-title{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:24px;
+}
+
+.chart-container{
+    position:relative;
+    width:100%;
+    height:350px;
+}
+
+.small-chart{
+    height:260px;
+}
+
+canvas{
+    width:100% !important;
+}
+
+/* QUICK STATS */
+
+.quick-stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:16px;
+
+    margin-top:24px;
+
+}
+
+/* QUICK BOX */
+
+.quick-box{
+
+    background:#f8fafc;
+
+    border-radius:18px;
+
+    padding:24px;
+
+    text-align:center;
+
+    border:1px solid #dbeafe;
+
+    transition:0.3s ease;
+
+    cursor:pointer;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:140px;
+
+}
+
+/* HOVER EFFECT */
+
+.quick-box:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 12px 24px rgba(37,99,235,0.12);
+
+    border-color:#93c5fd;
+
+    background:white;
+
+}
+
+.quick-box h4{
+
+    color:#64748b;
+
+    font-size:15px;
+
+    margin-bottom:12px;
+
+    font-weight:600;
+
+}
+
+/* INSIGHT NUMBER */
+
+.quick-box p{
+
+    font-size:32px;
+
+    font-weight:800;
+
+    color:#1e293b;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+/* INSIGHTS */
+
+.insights{
+
+    margin-top:28px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.insight-card{
+
+    border-radius:22px;
+
+    padding:22px;
+
+    line-height:1.8;
+
+    transition:0.3s;
+
+    min-height:200px;
+
+}
+
+.insight-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.insight-card h3{
+
+    margin-bottom:12px;
+
+}
+
+/* COLORS */
+
+.yellow{
+
+    background:#fff7ed;
+
+    border:1px solid #fdba74;
+
+}
+
+.red{
+
+    background:#fef2f2;
+
+    border:1px solid #fca5a5;
+
+}
+
+.green{
+
+    background:#ecfdf5;
+
+    border:1px solid #6ee7b7;
+
+}
+/* GRADE LIST */
+
+.grade-list{
+    list-style:none;
+    margin-bottom:25px;
+}
+
+.grade-list li{
+    margin-bottom:14px;
+    font-size:16px;
+    font-weight:600;
+}
+
+/* AI BOX */
+
+.ai-box{
+
+    margin-top:28px;
+
+    background:linear-gradient(135deg,#eff6ff,#dbeafe);
+
+    padding:22px;
+
+    border-radius:22px;
+
+    border:1px solid #93c5fd;
+
+    transition:0.35s ease;
+
+    cursor:pointer;
+
+}
+
+/* HOVER EFFECT */
+
+.ai-box:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 14px 28px rgba(37,99,235,0.15);
+
+    border-color:#60a5fa;
+
+}
+
+.ai-box h3{
+    color:#1d4ed8;
+    margin-bottom:10px;
+}
+
+/* TOTAL */
+
+.total-box{
+    margin-top:30px;
+    padding:22px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#dbeafe,#eff6ff);
+    text-align:center;
+    color:#2563eb;
+    font-size:28px;
+    font-weight:800;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+.main-grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+.header{
+    padding:22px;
+}
+
+.dashboard{
+    padding:20px;
+}
+
+.quick-stats{
+    grid-template-columns:1fr;
+}
+
+.header-left h1{
+    font-size:28px;
+}
+
+.panel-title{
+    font-size:24px;
+}
+
+.card-value{
+    font-size:34px;
+}
+
+.chart-container{
+    height:280px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="header-left">
+
+        <h1>Instructor Analytics Dashboard</h1>
+
+        <p>
+            Monitor class performance and student success
+        </p>
+
+    </div>
+
+    <form
+    id="logoutForm"
+    action="/logout/"
+    method="POST"
+    class="logout-form"
+>
+
+    {% csrf_token %}
+
+    <button
+        type="button"
+        class="logout-btn"
+        onclick="confirmLogout()"
+    >
+
+        Logout
+
+    </button>
+
+</form>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+<!-- KPI -->
+
+<div class="stats">
+
+    <div class="card card-warning">
+
+    <div class="card-title">
+        Class Status
+    </div>
+    <div class="card-value warning">
+        {{class_status}}
+    </div>
+            
+    <div class="card-sub" id="class_status_comment">
+        
+    </div>
+
+
+</div>
+
+    <div
+        class="card"
+        onclick="window.location.href='/all-students/'"
+        style="cursor:pointer;"
+    >
+
+        <div class="card-top">
+
+            <div>
+
+                <div class="card-title">
+                    All Students
+                </div>
+
+                <div class="card-value">
+                    {{ class_statistics.total_students }}
+                </div>
+
+            </div>
+
+            <div class="card-icon">
+                👨‍🎓
+            </div>
+
+        </div>
+
+        <div class="card-sub">
+            View student predictions
+        </div>
+
+    </div>
+
+    <div class="card card-success">
+
+        <div class="card-top">
+
+            <div>
+
+                <div class="card-title">
+                    Average Predicted Grade
+                </div>
+
+                <div class="card-value success">
+                    {{ class_avg_grade }}
+                </div>
+
+            </div>
+
+            <div class="card-icon">
+                📈
+            </div>
+
+        </div>
+
+        <div class="card-sub">
+            Overall class performance
+        </div>
+
+    </div>
+
+    <div
+        class="card card-danger"
+        onclick="window.location.href='/risk-students/'"
+        style="cursor:pointer;"
+    >
+
+        <div class="card-top">
+
+            <div>
+
+                <div class="card-title">
+                    Students At Risk
+                </div>
+
+                <div class="card-value danger">
+                    {{ students_at_risk }}
+                </div>
+
+            </div>
+
+            <div class="card-icon">
+                ⚠️
+            </div>
+
+        </div>
+
+        <div class="card-sub">
+            Immediate attention required
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MAIN GRID -->
+
+<div class="main-grid">
+
+<!-- LEFT PANEL -->
+
+<div class="panel">
+
+    <div class="panel-title">
+        Class Performance Overview
+    </div>
+
+    <!-- BAR CHART -->
+
+    <div class="chart-container">
+
+        <canvas id="instructorChart"></canvas>
+
+    </div>
+
+    <!-- QUICK STATS -->
+
+    <div class="quick-stats">
+
+        <div class="quick-box">
+            <h4>Highest Metric</h4>
+            <p>{{ highest_metric.name }} ( {{ highest_metric.value }}%)</p>
+    </div>
+
+    <div class="quick-box">
+        <h4>Lowest Metric</h4>
+        <p>{{ lowest_metric.name }} ( {{ lowest_metric.value }}%)</p>
+    </div>
+
+        <div class="quick-box">
+
+            <h4>Class Predicted Average</h4>
+
+            <p>{{class_avg_score}} %</p>
+
+        </div>
+
+    </div>
+
+    <!-- INSIGHTS -->
+
+    <div class="insights">
+
+        <div class="insight-card yellow">
+
+            <h3>⚠ Overall Class</h3>
+
+            <div id="strategyBox"></div>
+
+        </div>
+
+        <div class="insight-card red">
+
+            <h3>📉 At Risk Students</h3>
+
+            <ul>
+        <li>Introduce advanced projects and peer teaching activities.</li>
+        <li>Provide research-based assignments to enhance critical thinking and innovation.</li>
+        <li>Assign leadership roles in group tasks to develop responsibility and teamwork skills.</li>
+        <li>Encourage peer teaching activities to strengthen understanding and communication abilities.</li>
+    </ul>
+
+        </div>
+
+        <div class="insight-card green">
+
+            <h3>🏆 Excellent Students</h3>
+
+             <ul>
+        <li>Weekly remedial sessions and guided practice are highly recommended.</li>
+        <li>Provide guided practice exercises to improve understanding and confidence.</li>
+        <li>Offer one-on-one mentoring for students struggling with key topics.</li>
+        <li>Focus on identifying weak areas through regular assessments and feedback.</li>
+    </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- RIGHT PANEL -->
+
+<div class="panel">
+
+    <div class="panel-title">
+        Predicted Distribution
+    </div>
+
+    <ul class="grade-list">
+
+        <li>
+            🟢 Excellent:
+            {{ pie_data.Excellent }}
+        </li>
+
+        <li>
+            🔵 Satisfactory:
+            {{ pie_data.Satisfactory }}
+        </li>
+
+        <li>
+            🟡 Needs Improvement:
+            {{ pie_data.needs_Improvements }}
+        </li>
+
+        <li>
+            🔴 Danger Zone:
+            {{ pie_data.Danger_Zone }}
+        </li>
+
+    </ul>
+
+    <!-- PIE CHART -->
+
+    <div class="chart-container small-chart">
+
+        <canvas id="gradePieChart"></canvas>
+
+    </div>
+
+    <!-- AI INSIGHT -->
+
+    <div class="ai-box">
+
+        <h3>Performance distribution scheme</h3>
+        "A" and "A-" grade (80% to 100% marks) are Excellent students<br>
+        "B+" and "B" grade (71% to 79.9% marks) are Satisfactory students<br>
+        "B-" and "C" grade (61% to 70.99% marks) are Need improvements students<br>
+        "D" and "F" grade (Below 60%) are at risk students<br>
+
+    </div>
+
+    <div class="panel-title">
+        Predicted Grade Breakdown
+    </div>
+
+    <!-- GRADE CHART -->
+
+    <div class="chart-container small-chart">
+
+        <canvas id="classStatsChart"></canvas>
+
+    </div>
+
+    <div class="total-box">
+
+        Total Students:
+        {{ class_statistics.total_students }}
+        <br>
+        Predicted Mode Grade:
+        {{class_statistics.mode_grade}}
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* STATIC TEST DATA */
+
+const labels = [
+    'Attendance',
+    'Assignments',
+    'Quizzes',
+    'Participation',
+    'Midterm'
+];
+
+const performanceData ={{ data|safe }}; 
+
+/* BAR CHART */
+
+new Chart(
+    document.getElementById('instructorChart'),
+    {
+
+    type:'bar',
+
+    data:{
+
+        labels: labels,
+
+        datasets:[{
+
+            label:'Performance %',
+
+            data: performanceData,
+
+            backgroundColor:[
+                '#60a5fa',
+                '#34d399',
+                '#fbbf24',
+                '#a78bfa',
+                '#f87171'
+            ],
+
+            borderRadius:12
+
+        }]
+
+    },
+
+    options:{
+
+        responsive:true,
+        maintainAspectRatio:false,
+
+        plugins:{
+            legend:{
+                display:false
+            }
+        },
+
+        scales:{
+
+            y:{
+                beginAtZero:true,
+                max:100
+            }
+
+        }
+
+    }
+
+});
+
+/* PIE CHART */
+
+new Chart(
+    document.getElementById('gradePieChart'),
+    {
+
+    type:'doughnut',
+
+    data:{
+
+        labels:[
+            'Excellent',
+            'Satisfactory',
+            'Needs Improvement',
+            'Danger Zone'
+        ],
+
+        datasets:[{
+
+            data:[
+                {{ pie_data.Excellent }},
+                {{ pie_data.Satisfactory }},
+                {{ pie_data.needs_Improvements }},
+                {{ pie_data.Danger_Zone }}
+            ],
+
+
+            backgroundColor:[
+                '#10b981',
+                '#3b82f6',
+                '#f59e0b',
+                '#ef4444'
+            ],
+
+            borderWidth:0
+
+        }]
+
+    },
+
+    options:{
+        responsive:true,
+        maintainAspectRatio:false
+    }
+
+});
+
+/* GRADE BREAKDOWN */
+const stats = {{ class_statistics|safe }};
+new Chart(
+    document.getElementById('classStatsChart'),
+    {
+
+    type:'bar',
+
+    data:{
+
+        labels:[
+            'A',
+            'A-',
+            'B+',
+            'B',
+            'B-',
+            'C',
+            'D',
+            'F'
+        ],
+
+        datasets:[{
+
+            label:'Students',
+
+            data:[
+                stats.A,
+                stats["A-"],
+                stats["B+"],
+                stats.B,
+                stats["B-"],
+                stats.C,
+                stats.D,
+                stats.F
+            ],
+
+            backgroundColor:'#60a5fa',
+
+            borderRadius:10
+
+        }]
+
+    },
+
+    options:{
+
+        responsive:true,
+        maintainAspectRatio:false,
+
+        plugins:{
+            legend:{
+                display:false
+            }
+        }
+
+    }
+
+});
+
+/* STRATEGY */
+
+const excellent = {{ pie_data.Excellent }};
+const satisfactory = {{ pie_data.Satisfactory }};
+const needImprovement = {{ pie_data.needs_Improvements }};
+const danger = {{ pie_data.Danger_Zone }};
+
+const total = excellent + satisfactory + needImprovement + danger;
+
+let strategy = "";
+
+/* Convert to ratios */
+const dangerRatio = danger / total;
+const borderlineRatio = (satisfactory + needImprovement) / total;
+const strongRatio = excellent / total;
+
+if (dangerRatio > 0.1) {
+    strategy =
+        "⚠ High-risk learning detected:\n" +
+        "• Prioritize remedial sessions for weak students\n" +
+        "• Simplify core concepts and revisit fundamentals\n" +
+        "• Increase guided practice and continuous feedback";
+}
+else if (borderlineRatio > 0.7) {
+    strategy =
+        "🟡 Majority students are in transition zone:\n" +
+        "• Conduct weekly quizzes for reinforcement\n" +
+        "• Focus on repetition of key concepts\n" +
+        "• Provide targeted feedback on weak areas";
+}
+else if (strongRatio > 0.2) {
+    strategy =
+        "🟢 Strong academic base detected:\n" +
+        "• Introduce advanced problem-solving tasks\n" +
+        "• Encourage peer teaching and collaboration\n" +
+        "• Assign project-based learning activities";
+}
+else {
+    strategy =
+        "📊 Balanced performance across class:\n" +
+        "• Maintain current teaching pace\n" +
+        "• Gradually strengthen weak topics\n" +
+        "• Monitor progress through regular assessments";
+}
+
+document.getElementById("strategyBox").innerText = strategy;
+
+// Class advice under the class status
+
+// Class advice under the class status
+
+let class_status = "{{class_status|safe}}";
+
+let recommendation_to_instructor = "";
+
+
+if(class_status=="Excellent")
+{
+    recommendation_to_instructor =
+    "Class performance is outstanding";
+}
+
+else if(class_status=="Satisfactory")
+{
+    recommendation_to_instructor =
+    "Class performance is stable";
+}
+
+else if(class_status=="Needs Improvement")
+{
+    recommendation_to_instructor =
+    "Students are below expected level";
+}
+
+else if(class_status=="At Risk")
+{
+    recommendation_to_instructor =
+    "Class performance is at risk";
+}
+
+
+document.getElementById("class_status_comment").innerText =
+recommendation_to_instructor;
+
+/* LOGOUT */
+
+function confirmLogout(){
+
+    let confirmAction =
+    confirm('Do you want to log out?');
+
+    if(confirmAction){
+
+        document
+        .getElementById('logoutForm')
+        .submit();
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

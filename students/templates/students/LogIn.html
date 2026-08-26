@@ -1,0 +1,456 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:linear-gradient(135deg,#eef4ff,#dbeafe,#eef2ff);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    line-height:1.4;
+
+}
+
+/* LAYOUT */
+#container{
+
+    width:100%;
+    min-height:100vh;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    background:white;
+
+}
+
+/* LEFT */
+.loginbox{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px 60px;
+
+}
+
+#loginForm{
+
+    width:100%;
+    max-width:420px;
+
+}
+
+/* LOGO */
+.logo{
+
+    width:240px;
+    max-width:100%;
+
+    display:block;
+    margin:0 auto 12px auto;
+
+    transition:0.25s ease;
+
+}
+
+.logo:hover{
+    transform:translateY(-5px) scale(1.02);
+}
+
+/* TEXT */
+.loginbox h2{
+    font-size:36px;
+    font-weight:800;
+    color:#0f172a;
+    margin-bottom:12px;
+}
+
+.login-desc{
+    font-size:15px;
+    color:#64748b;
+    line-height:1.7;
+    margin-bottom:24px;
+}
+
+/* ERROR */
+.error-box{
+
+    background:#fef2f2;
+    color:#dc2626;
+
+    border:1px solid #fecaca;
+
+    padding:12px 14px;
+
+    border-radius:12px;
+
+    margin-bottom:16px;
+
+    font-size:14px;
+    font-weight:700;
+
+}
+
+/* INPUT */
+.loginBoxes{
+
+    width:100%;
+    height:54px;
+
+    border:1px solid #dbe4f0;
+    border-radius:16px;
+
+    padding:0 16px;
+
+    font-size:15px;
+
+    background:#f8fafc;
+
+    margin-bottom:14px;
+
+    outline:none;
+
+    transition:0.2s ease;
+
+}
+
+.loginBoxes:focus{
+
+    border-color:#3b82f6;
+    background:white;
+
+    box-shadow:0 0 0 3px rgba(59,130,246,0.12);
+
+}
+
+/* BUTTON */
+#submitButton{
+
+    width:100%;
+    height:54px;
+
+    border:none;
+    border-radius:16px;
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+    color:white;
+
+    font-size:16px;
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:0.2s ease;
+
+    box-shadow:0 10px 20px rgba(37,99,235,0.25);
+
+}
+
+#submitButton:hover{
+
+    transform:translateY(-1px);
+
+    box-shadow:0 14px 28px rgba(37,99,235,0.30);
+
+}
+
+/* RIGHT SIDE */
+.rightSideOfLoginPage{
+
+    background:linear-gradient(135deg,#2563eb,#1d4ed8,#3b82f6);
+
+    color:white;
+
+    padding:40px 60px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+/* DECOR */
+.rightSideOfLoginPage::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:280px;
+    height:280px;
+
+    background:rgba(255,255,255,0.08);
+
+    border-radius:50%;
+
+    top:-120px;
+    right:-90px;
+
+}
+
+/* CONTENT WRAPPER */
+.right-content{
+    position:relative;
+    z-index:2;
+}
+
+/* BADGE */
+.badge{
+
+    display:inline-flex;
+    align-items:center;
+
+    gap:8px;
+
+    padding:10px 14px;
+
+    border-radius:999px;
+
+    font-size:13px;
+    font-weight:700;
+
+    background:rgba(255,255,255,0.12);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    margin-bottom:22px;
+
+}
+
+/* HEADING */
+.rightSideOfLoginPage h2{
+
+    font-size:40px;
+    font-weight:800;
+
+    line-height:1.2;
+
+    margin-bottom:18px;
+
+}
+
+/* PARAGRAPH */
+.portal-text{
+
+    font-size:15px;
+
+    line-height:1.7;
+
+    opacity:0.95;
+
+    margin-bottom:22px;
+
+}
+
+/* QUOTE BOX */
+.quote-box{
+
+    background:rgba(255,255,255,0.10);
+
+    border:1px solid rgba(255,255,255,0.14);
+
+    border-radius:18px;
+
+    padding:18px;
+
+    margin-bottom:22px;
+
+}
+
+/* IMAGE */
+.analytics-image{
+
+    width:230px;
+    max-width:100%;
+
+    display:block;
+
+    margin:0 auto 15px auto;
+
+    transition:0.25s ease;
+
+}
+
+.analytics-image:hover{
+    transform:translateY(-4px) scale(1.01);
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+
+#container{
+    grid-template-columns:1fr;
+}
+
+.rightSideOfLoginPage{
+    order:-1;
+}
+
+}
+
+@media(max-width:768px){
+
+.loginbox,
+.rightSideOfLoginPage{
+
+    padding:24px 16px;
+
+}
+
+.loginbox h2{
+    font-size:28px;
+}
+
+.rightSideOfLoginPage h2{
+    font-size:30px;
+}
+
+.logo{
+    width:170px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="container">
+
+    <!-- LEFT -->
+    <div class="loginbox">
+
+        <form id="loginForm" action="{% url 'login' %}" method="post">
+
+            {% csrf_token %}
+
+            <img src="{% static 'students/images/logo.png' %}" class="logo">
+
+            <p class="login-desc">
+                Sign in to access Academic Analytics, Predictions, Student Insights, and Performance Dashboards.
+            </p>
+
+            {% if error %}
+                <div class="error-box">{{ error }}</div>
+            {% endif %}
+
+            <input class="loginBoxes" type="text" name="userId" placeholder="User ID" required>
+
+            <input class="loginBoxes" type="password" name="password" placeholder="Password" required>
+
+            <button id="submitButton">Sign In</button>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="rightSideOfLoginPage">
+
+        <div class="right-content">
+
+            <div class="badge">📊 Student Performance Dashboard</div>
+
+            <h2>Welcome to your Performance Portal</h2>
+
+            <p class="portal-text">
+                Analyze academic performance, predictions, and personalized insights.
+            </p>
+
+            <div class="quote-box">
+
+                <h3>✨ Daily Motivation</h3>
+
+                <p id="motivationQoute"></p>
+
+            </div>
+
+            <img src="{% static 'students/images/bar_chart_logo.png' %}" class="analytics-image">
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+var qoutes = [
+"Keep going — consistency beats talent.",
+"Small steps today = big results tomorrow.",
+"Focus. Learn. Improve.",
+"You are closer than you think 🚀",
+"Your future is built by what you do consistently, not occasionally.",
+"Push through today’s resistance — tomorrow depends on it.",
+"Discipline is doing what needs to be done, even when you don’t feel like it.",
+"Success is not loud at the start; it’s built in silence.",
+"Every effort you make is an investment in your future self.",
+"The future belongs to those who build systems, not excuses.",
+"You are not just studying — you are becoming a version of yourself that doesn’t exist yet.",
+"Tomorrow’s intelligence is created by today’s curiosity.",
+"The world will not wait for you to be ready — build yourself in motion.",
+"What feels complex today will become your simplest skill tomorrow.",
+"Today is the only real control you have — use it wisely.",
+"Stop borrowing tomorrow’s stress into today’s work.",
+"Focus on this task, not the entire journey.",
+"One hour of deep focus today beats ten hours of distraction.",
+"Do what is in front of you — nothing more, nothing less.",
+"Today is the only real control you have — use it wisely.",
+"Stop borrowing tomorrow’s stress into today’s work.",
+"Focus on this task, not the entire journey.",
+"One hour of deep focus today beats ten hours of distraction.",
+"Do what is in front of you — nothing more, nothing less.",
+"Growth begins where comfort ends.",
+"You are not stuck — you are upgrading slowly.",
+"Every mistake is a blueprint for improvement.",
+"Progress is rarely visible day-to-day, but powerful over time.",
+"The only competition is who you were yesterday.",
+"Learning is the only skill that multiplies all other skills.",
+"Confusion is the first step of real understanding.",
+"If you can’t explain it simply, you haven’t learned it deeply.",
+"Every expert was once a beginner who refused to quit.",
+"Study until your knowledge becomes confidence.",
+];
+
+function randomShow(){
+    document.getElementById("motivationQoute").innerHTML =
+    qoutes[Math.floor(Math.random() * qoutes.length)];
+}
+
+window.onload = randomShow;
+
+</script>
+
+</body>
+</html>

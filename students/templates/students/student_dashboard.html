@@ -1,0 +1,784 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ student.student_First_Name }} Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Manrope',sans-serif;
+    background:linear-gradient(to bottom,#f8fafc,#eef2ff);
+    color:#1e293b;
+    min-height:100vh;
+}
+
+/* HEADER */
+
+.header{
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+    padding:24px 40px;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    box-shadow:0 6px 20px rgba(37,99,235,0.2);
+
+}
+
+.header-left h1{
+
+    font-size:34px;
+
+    font-weight:800;
+
+}
+
+.header-left p{
+
+    margin-top:6px;
+
+    font-size:15px;
+
+    opacity:0.9;
+
+}
+
+/* LOGOUT BUTTON */
+
+.logout-form{
+    margin:0;
+}
+
+.logout-btn{
+
+    background:rgba(255,255,255,0.16);
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,0.22);
+
+    padding:14px 22px;
+
+    border-radius:16px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    backdrop-filter:blur(10px);
+
+}
+
+.logout-btn:hover{
+
+    background:white;
+
+    color:#2563eb;
+
+    transform:translateY(-2px);
+
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    padding:35px 40px;
+}
+
+/* TOP CARDS */
+
+.top-cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+    gap:22px;
+
+    margin-bottom:30px;
+
+}
+
+.top-card{
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:24px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,0.06);
+
+    border:1px solid #e2e8f0;
+
+    transition:0.3s;
+
+}
+
+.top-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.top-card-title{
+
+    color:#64748b;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.top-card-value{
+
+    font-size:34px;
+
+    font-weight:800;
+
+    color:#0f172a;
+
+}
+
+/* MAIN GRID */
+
+.main-grid{
+
+    display:grid;
+
+    grid-template-columns:1.2fr 1fr;
+
+    gap:26px;
+
+}
+
+/* CARDS */
+
+.card{
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:28px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,0.06);
+
+    border:1px solid #e2e8f0;
+
+    margin-bottom:24px;
+   
+
+}
+
+.resource-card{
+
+    min-height:476px;
+
+}
+
+.card h3{
+
+    font-size:24px;
+
+    font-weight:800;
+
+    margin-bottom:20px;
+
+    color:#64748b;
+
+}
+
+.card-title{
+
+    font-size:24px;
+
+    color:#64748b;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.card-value{
+
+    font-size:30px;
+
+    font-weight:800;
+
+    margin-bottom:10px;
+
+}
+
+.card-text{
+
+    font-size:15px;
+
+    line-height:1.8;
+
+    color:#000000;
+
+}
+
+/* STATUS COLORS */
+
+.good{
+    color:#10b981;
+}
+
+.average{
+    color:#f59e0b;
+}
+
+.danger{
+    color:#ef4444;
+}
+
+/* CHART */
+
+.chart-wrapper{
+    height:360px;
+}
+
+/* LIST LINKS */
+
+.resources-list{
+
+    margin-top:14px;
+
+    padding-left:20px;
+
+}
+
+.resources-list li{
+
+    margin-bottom:14px;
+
+    line-height:1.8;
+
+}
+
+.resources-list a{
+
+    color:#2563eb;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+}
+
+.resources-list a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* RECOMMENDATION BOX */
+
+.highlight-box{
+
+    background:#eff6ff;
+
+    border-left:5px solid #2563eb;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    margin-top:12px;
+
+    line-height:1.8;
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+.main-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.header{
+
+    padding:22px;
+
+}
+
+.dashboard{
+
+    padding:20px;
+
+}
+
+.header-left h1{
+
+    font-size:28px;
+
+}
+
+.card{
+
+    padding:22px;
+
+}
+
+.chart-wrapper{
+
+    height:280px;
+
+}
+
+.top-card-value{
+
+    font-size:28px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="header-left">
+
+        <h1>
+            Welcome, {{ student.student_First_Name }}  👋
+        </h1>
+
+        <p>
+            Academic discipline: {{field_of_study}}<br>
+            Monitor your academic performance and progress
+            
+        </p>
+
+    </div>
+
+    <!-- LOGOUT -->
+
+    <form id="logoutForm" action="/logout/" method="POST" class="logout-form">
+
+        {% csrf_token %}
+
+        <button
+            type="button"
+            class="logout-btn"
+            onclick="confirmLogout()"
+        >
+
+            Logout
+
+        </button>
+
+    </form>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+    <!-- TOP CARDS -->
+
+    <div class="top-cards">
+
+        <div class="top-card">
+
+            <div class="top-card-title">
+                Predicted Grade
+            </div>
+
+            <div class="top-card-value good">
+                {{ student_grade }}
+            </div>
+
+        </div>
+
+        <div class="top-card">
+
+            <div class="top-card-title">
+                Class Average Predicted Grade
+            </div>
+
+            <div class="top-card-value average">
+                {{ class_avg_grade }}
+            </div>
+
+        </div>
+
+        <div class="top-card">
+
+            <div class="top-card-title">
+                Satisfaction Level
+            </div>
+
+            <div class="top-card-value">
+                {{ student_level }}
+            </div>
+
+        </div>
+
+        <div class="top-card">
+
+            <div class="top-card-title">
+                Predicted Percentile
+            </div>
+
+            <div class="top-card-value danger">
+                {{ percentile }}
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN GRID -->
+
+<div class="main-grid">
+
+    <!-- LEFT SIDE -->
+
+    <div>
+
+        <!-- CHART -->
+
+        <div class="card">
+
+            <h3>
+                Your Performance Overview
+            </h3>
+
+            <div class="chart-wrapper">
+
+                <canvas id="studentChart"></canvas>
+
+            </div>
+
+        </div>
+
+        <!-- RESOURCES -->
+
+        <div class="card resource-card">
+
+            <h3>
+                Useful Websites for Student Growth
+            </h3>
+
+            <div class="card-text">
+
+                Learning & Improvement Resources
+
+                <ul class="resources-list">
+
+                    <li>
+
+                        <a
+                            href="https://www.skillsyouneed.com/"
+                            target="_blank"
+                        >
+                            Skills You Need
+                        </a>
+
+                        – Guides for communication,
+                        confidence, teamwork,
+                        and personal development skills.
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            href="https://www.verywellmind.com/student-resources-overview-4581768"
+                            target="_blank"
+                        >
+                            Verywell Mind
+                        </a>
+
+                        – Insights on motivation,
+                        stress management,
+                        mindset, and emotional growth.
+
+                    </li>
+                    
+<li>
+
+    <a
+        href="https://www.mindtools.com/"
+        target="_blank"
+    >
+        Mind Tools
+    </a>
+
+    – Practical skills for leadership,
+    decision-making, time management,
+    and professional growth.
+
+</li>
+
+<li>
+
+    <a
+        href="https://www.lifehack.org/"
+        target="_blank"
+    >
+        Lifehack
+    </a>
+
+    – Productivity tips, habits,
+    motivation, and personal effectiveness.
+
+</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div>
+
+        <!-- LEARNING STYLE -->
+
+        <div class="card">
+
+            <div class="card-title">
+                Learning Style
+            </div>
+
+            <div class="card-value">
+                {{ student_style }}
+            </div>
+
+        </div>
+
+        <!-- IDENTIFIED PROBLEM -->
+
+        <div class="card">
+
+            <div class="card-title">
+                Identified Problem
+            </div>
+
+            <div class="card-value danger">
+                {{ student_problem }}
+            </div>
+
+        </div>
+       <!-- PERFORMANCE SUMMARY -->
+
+        <div class="card">
+
+            <h3>
+                Performance Summary
+            </h3>
+
+            <div class="card-text">
+
+                <p>
+                    Your performance analytics are calculated
+                    based on attendance, assignments,
+                    quizzes, and exams.
+                </p>
+
+                
+
+                <p>
+                    Try to keep your scores above the class average
+                    to stay in the
+                    <b>Excellent Zone</b>.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- AREA TO IMPROVE -->
+
+        <div class="card">
+
+            <h3>
+                Area to Improve
+            </h3>
+
+            <div class="highlight-box">
+
+                {{ improve }}
+
+            </div>
+
+        </div>
+
+ 
+        <!-- RECOMMENDATION -->
+
+        <div class="card">
+
+            <h3>
+                Recommendation
+            </h3>
+
+            <div class="highlight-box">
+
+                {{ student_recommendation }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+const studentLabels = JSON.parse('{{ labels|escapejs }}');
+const studentData = JSON.parse('{{ data|escapejs }}');
+
+const ctx =
+document.getElementById('studentChart').getContext('2d');
+
+new Chart(ctx,{
+
+type:'bar',
+
+data:{
+
+labels: studentLabels,
+
+datasets:[{
+
+label:'Your Performance',
+
+data: studentData,
+
+backgroundColor:[
+
+'#10b981',
+'#2563eb',
+'#f59e0b',
+'#8b5cf6',
+'#ef4444'
+
+],
+
+borderRadius:12
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+maintainAspectRatio:false,
+
+plugins:{
+
+legend:{
+
+display:true
+
+}
+
+},
+
+scales:{
+
+y:{
+
+beginAtZero:true,
+
+max:100,
+
+grid:{
+color:'#e2e8f0'
+}
+
+},
+
+x:{
+grid:{
+display:false
+}
+}
+
+}
+
+}
+
+});
+
+function confirmLogout(){
+
+    let confirmAction =
+    confirm("Do you want to log out?");
+
+    if(confirmAction){
+
+        document
+        .getElementById("logoutForm")
+        .submit();
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
