@@ -78,7 +78,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',  # use 'django.db.backends.sqlite3' for default
         'NAME': 'studentdata',
         'USER': 'root',
-        'PASSWORD': 'Muhammad786786', # Write mysql password
+        'PASSWORD': 'password', # Write mysql password
         'HOST': 'localhost',   # or your MySQL server IP
         'PORT': '3306',        # default MySQL port
     }
